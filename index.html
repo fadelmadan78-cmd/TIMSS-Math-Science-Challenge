@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسابقة أبطال TIMSS (4)</title>
+
+<style>
+body{
+  font-family:Tahoma,Arial,sans-serif;
+  margin:0;
+  background:#eef5ff;
+  color:#172033
+}
+
+.wrap{
+  max-width:760px;
+  margin:auto;
+  padding:20px
+}
+
+.card{
+  background:white;
+  border-radius:22px;
+  padding:22px;
+  margin:18px 0;
+  box-shadow:0 12px 28px #001a3a22
+}
+
+.hidden{display:none!important}
+
+.btn{
+  border:0;
+  border-radius:14px;
+  padding:13px 18px;
+  font-weight:700;
+  cursor:pointer
+}
+
+.primary{background:#f6c453}
+.secondary{background:#e7eef9}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px
+}
+
+.choice{
+  background:#f4f7fb;
+  border:2px solid #d7e0ee;
+  font-size:24px
+}
+
+.correct{
+  background:#d8f5e3!important;
+  border-color:#1f9d55!important
+}
+
+.wrong{
+  background:#fde0e0!important;
+  border-color:#d64545!important
+}
+
+.field{
+  width:100%;
+  padding:12px;
+  border:2px solid #d7e0ee;
+  border-radius:12px;
+  margin-top:8px
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap
+}
+
+.row>*{flex:1}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:850px
+}
+
+th,td{
+  padding:8px;
+  border-bottom:1px solid #ddd;
+  text-align:right
+}
+
+.scroll{overflow:auto}
+
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+
+:root{
+  --navy:#082b68;
+  --blue:#0f4ea8;
+  --gold:#ffbf2f;
+  --gold2:#ff9f0a;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(72,171,255,.16),transparent 28%),
+    radial-gradient(circle at 85% 5%,rgba(83,111,255,.13),transparent 26%),
+    #eef5ff;
+}
+
+.space-hero{
+  min-height:300px;
+  background:
+    radial-gradient(circle at 20% 25%,rgba(72,171,255,.45),transparent 38%),
+    radial-gradient(circle at 80% 15%,rgba(120,90,255,.40),transparent 36%),
+    linear-gradient(160deg,#04153d 0%,#0a2b6b 55%,#0f4ea8 100%);
+  border-radius:0 0 34px 34px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 18px 45px rgba(1,25,66,.22);
+}
+
+.space-overlay{
+  min-height:300px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:42px;
+}
+
+.space-title{
+  text-align:center;
+  color:white;
+  text-shadow:0 3px 14px rgba(0,0,0,.25);
+}
+
+.space-title h1{
+  margin:0;
+  font-size:clamp(32px,5vw,64px);
+  color:#ffd15c;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.space-subtitle{
+  display:inline-block;
+  margin-top:12px;
+  padding:10px 20px;
+  border-radius:999px;
+  background:rgba(6,43,108,.78);
+  border:1px solid rgba(255,255,255,.25);
+  font-weight:800;
+  font-size:clamp(16px,2vw,24px);
+  backdrop-filter:blur(6px);
+}
+
+.crown{
+  font-size:38px;
+  margin-bottom:4px
+}
+
+.wrap{max-width:900px}
+
+.launch-card{
+  max-width:680px;
+  margin:-92px auto 26px;
+  position:relative;
+  z-index:3;
+  background:rgba(255,255,255,.96);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:28px;
+  padding:30px 28px;
+  text-align:center;
+  box-shadow:0 24px 55px rgba(0,31,83,.20);
+}
+
+.launch-card h2{
+  margin:4px 0 10px;
+  font-size:clamp(28px,4vw,42px);
+  color:#0b2e6f;
+}
+
+.launch-card p{
+  margin:0 auto 22px;
+  color:#4d5d79;
+  font-size:18px;
+  line-height:1.8;
+}
+
+.launch-badge{
+  width:62px;
+  height:62px;
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  margin:-62px auto 10px;
+  font-size:34px;
+  background:linear-gradient(180deg,#fff8d8,#fff);
+  box-shadow:0 10px 24px rgba(255,177,0,.25);
+  border:2px solid #ffe18a;
+}
+
+.launch-btn{
+  min-width:280px;
+  padding:16px 28px;
+  font-size:22px;
+  color:#0a2d6e;
+  background:linear-gradient(180deg,#ffd764,#ffb31f);
+  border:2px solid #ffd45a;
+  box-shadow:0 8px 0 #db8d00,0 16px 28px rgba(255,166,0,.26);
+  transition:.2s ease;
+}
+
+.launch-btn:hover{transform:translateY(-2px)}
+
+.launch-btn:active{
+  transform:translateY(3px);
+  box-shadow:0 5px 0 #db8d00
+}
+
+#info,#quiz,#result,#admin .card{
+  border:1px solid rgba(28,75,147,.08);
+}
+
+@media(max-width:700px){
+  .space-hero{
+    min-height:260px
+  }
+
+  .space-overlay{
+    min-height:260px;
+    padding-top:24px
+  }
+
+  .launch-card{
+    margin:-64px 12px 20px;
+    padding:26px 18px
+  }
+
+  .launch-btn{
+    min-width:0;
+    width:100%
+  }
+}
+
+#qText{white-space:pre-line;line-height:1.9;font-size:22px}
+.qimgs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.qimgs img{max-width:100%;height:auto;border-radius:12px;border:1px solid #d7e0ee;background:#fff}
+.qimgs.two img{max-width:calc(50% - 6px)}
+.choice[dir=ltr]{direction:ltr;unicode-bidi:isolate;text-align:center}
+</style>
+</head>
+
+<body>
+
+<div class="space-hero">
+  <div class="space-overlay">
+    <div class="space-title">
+      <div class="crown">👑</div>
+      <h1>مسابقة أبطال TIMSS (4)</h1>
+      <div class="space-subtitle">الرياضيات والعلوم</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section id="student">
+
+<div id="intro" class="launch-card">
+  <div class="launch-badge">🏆</div>
+  <h2>جاهز للتحليق في فضاء TIMSS؟</h2>
+  <p>٦ أسئلة في الرياضيات والعلوم. انطلق في رحلة مليئة بالتحدي والاكتشاف.</p>
+  <button id="start" class="btn launch-btn">🚀 ابدأ المسابقة</button>
+</div>
+
+<div id="info" class="card hidden">
+  <h2>بيانات الطالب</h2>
+  <select id="className" class="field">
+    <option value="">اختر الصف</option>
+    <option>4/1</option>
+    <option>4/2</option>
+    <option>4/3</option>
+    <option>4/4</option>
+  </select>
+  <input id="studentName" class="field" placeholder="الاسم الرباعي">
+  <p id="nameMsg" style="color:#b42318"></p>
+  <button id="infoNext" class="btn primary" disabled>التالي</button>
+</div>
+
+<div id="quiz" class="card hidden">
+  <div id="counter"></div>
+  <small id="source"></small>
+  <h2 id="qText"></h2>
+  <div id="qImgs" class="qimgs"></div>
+  <div id="choices" class="grid"></div>
+  <div id="feedback"></div>
+  <div class="row" style="margin-top:16px">
+    <button id="prev" class="btn secondary">السابق</button>
+    <button id="next" class="btn primary" disabled>التالي</button>
+  </div>
+</div>
+
+<div id="result" class="card hidden">
+  <h2>النتيجة</h2>
+  <div id="score" style="font-size:48px;font-weight:bold;text-align:center;direction:ltr"></div>
+  <p id="summary"></p>
+  <p id="resultMsg"></p>
+  <button id="restart" class="btn primary">إعادة المسابقة</button>
+</div>
+
+</section>
+
+<section id="admin" class="hidden">
+
+<div id="login" class="card">
+  <h2>دخول إدارة النتائج</h2>
+  <input id="adminCode" type="password" class="field" placeholder="رمز الإدارة">
+  <p id="adminErr" style="color:#b42318"></p>
+  <button id="adminLogin" class="btn primary">دخول</button>
+</div>
+
+<div id="panel" class="hidden">
+
+<div class="card">
+  <div class="row">
+    <h2>نتائج الطلاب</h2>
+    <button id="logout" class="btn secondary">تسجيل خروج</button>
+  </div>
+  <p>
+    عدد المحاولات: <b id="attempts">0</b> |
+    متوسط الدرجة: <b id="avg">0</b> |
+    الدرجة الكاملة: <b id="perfect">0</b>
+  </p>
+</div>
+
+<div class="card">
+  <div class="row">
+    <select id="filterClass" class="field">
+      <option value="">كل الصفوف</option>
+      <option>4/1</option>
+      <option>4/2</option>
+      <option>4/3</option>
+      <option>4/4</option>
+    </select>
+    <input id="fromDate" type="date" class="field">
+    <input id="toDate" type="date" class="field">
+  </div>
+  <button id="download" class="btn primary" style="margin-top:12px">تحميل ملف Excel</button>
+</div>
+
+<div class="card scroll">
+<table>
+<thead>
+<tr>
+  <th>التاريخ</th><th>الاسم</th><th>الصف</th><th>الدرجة</th>
+  <th>س1</th><th>س2</th><th>س3</th><th>س4</th><th>س5</th><th>س6</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<script>
+const CONFIG={
+  SUPABASE_URL:"https://xafozswqbmydqfgurvla.supabase.co",
+  SUPABASE_ANON_KEY:"sb_publishable_0J6utd1edGTRV75-QHVEFw_FJw_c_Sn",
+  RESULTS_TABLE:"student_results_4",
+  CHECK_FN:"check-student-4",
+  ADMIN_FN:"admin-results-4"
+};
+
+const qs=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* الأسئلة: 3 رياضيات + 3 علوم (من ملفي TIMSS) */
+const Q=[
+
+{
+  section:"TIMSS MATH",
+  source:"السؤال 22 (ب) - صفحة 6",
+  text:"فتحت منال حصالتها فوجدت فيها:\n40 قطعة نقد من فئة 5 فلس\n15 قطعة نقد من فئة 10 فلس\n10 قطع نقد من فئة 25 فلس\n4 قطع نقد من فئة 50 فلس\n\nحدد من أي فئة من قطع النقد أعطت مبلغًا أكبر؟",
+  options:["فئة 5 فلس","فئة 10 فلس","فئة 25 فلس","فئة 50 فلس"],
+  correct:2,
+  explain:"5×40 = 200، و10×15 = 150، و25×10 = 250، و50×4 = 200 فلس. أكبر مبلغ هو 250 فلسًا من فئة 25 فلس."
+},
+
+{
+  section:"TIMSS MATH",
+  source:"السؤال 26 (ب) - صفحة 30",
+  text:"تضع سلمى جدولًا لإظهار عدد البيوت الموجودة في بعض الشوارع، حيث كان هناك 25 بيتًا في شارع المحبة.\n\nإذا كان شارع السلام به 20 بيتًا، فكم رمزًا يجب على سلمى رسمه في الجدول؟",
+  images:["images/q2-table.png"],
+  options:["4","5","15","20"],
+  correct:0,
+  explain:"شارع المحبة فيه 5 رموز تمثل 25 بيتًا، فكل رمز يمثل 5 بيوت. وعدد الرموز لشارع السلام = 20 ÷ 5 = 4 رموز."
+},
+
+{
+  section:"TIMSS MATH",
+  source:"السؤال 6 - صفحة 38",
+  text:"لدى محمد 40 دينارًا. فإذا أعطى إخوته الخمسة 4 دنانير لكل واحد منهم، ما التعبير الذي يمثل المبلغ المتبقي مع محمد؟",
+  options:["40 − (4 × 5)","4 × (40 − 5)","40 + (4 × 5)","4 × (40 + 5)"],
+  optDir:"ltr",
+  correct:0,
+  explain:"ما أعطاه محمد لإخوته = 4 × 5 = 20 دينارًا، والمتبقي = 40 − (4 × 5) = 20 دينارًا."
+},
+
+{
+  section:"TIMSS SCIENCE",
+  source:"السؤال 5 - صفحة 8",
+  text:"يزرع ناصر نباتًا مورقًا في أصيص يحتوي على تربة زراعية تحتوي على كمية كافية من السماد.\n\nذهب ناصر مع أصدقائه إلى رحلة ونسي النبات في غرفة مظلمة معتدلة درجة الحرارة، أي ليست شديدة الحرارة أو شديدة البرودة. وعندما عاد بعد أسبوعين، رأى النبات قد ذبل.\n\nأي مما يلي هما سببا ذبول نبات ناصر؟",
+  images:["images/q5-plant-start.png","images/q5-plant-after.png"],
+  options:[
+    "لم يحصل النبات على الماء ولا على ضوء الشمس",
+    "قلة السماد وارتفاع درجة الحرارة",
+    "كثرة الماء وشدة البرودة",
+    "قلة التربة وكثرة ضوء الشمس"
+  ],
+  correct:0,
+  explain:"التربة فيها سماد كافٍ والحرارة معتدلة، لكن النبات يحتاج إلى الماء وضوء الشمس ليصنع غذاءه، وقد بقي في غرفة مظلمة دون ماء."
+},
+
+{
+  section:"TIMSS SCIENCE",
+  source:"السؤال 18 - صفحة 17",
+  text:"ما السبب الأكثر أهمية لاستعمال الناس لمرطّب الجلد عندما يكونون في الخارج في ضوء الشمس؟",
+  options:[
+    "يحمي الجلد من الأشعة الخطرة للشمس",
+    "يجعل الجلد أكثر سمرة",
+    "يجعل الجلد ناعمًا",
+    "يجعل الجلد يشعر بالبرودة"
+  ],
+  correct:0,
+  explain:"أهم فائدة هي حماية الجلد من الأشعة الضارة الصادرة عن الشمس."
+},
+
+{
+  section:"TIMSS SCIENCE",
+  source:"السؤال 4 - صفحة 61",
+  text:"ما التفسير الصحيح لتعاقب الليل والنهار على كوكب الأرض؟",
+  options:[
+    "تدور الشمس حول الأرض",
+    "تدور الأرض حول محورها",
+    "تدور الشمس حول محورها",
+    "تدور الأرض حول الشمس"
+  ],
+  correct:1,
+  explain:"دوران الأرض حول محورها مرة كل 24 ساعة يجعل جزءًا منها مواجهًا للشمس (نهار) والجزء الآخر بعيدًا عنها (ليل)."
+}
+
+];
+
+const TOTAL=Q.length;
+const newState=()=>({name:"",cls:"",i:0,a:Array(TOTAL).fill(null),saved:false});
+let S=newState();
+
+function show(id){
+  ["intro","info","quiz","result"].forEach(x=>qs("#"+x).classList.add("hidden"));
+  qs("#"+id).classList.remove("hidden");
+}
+
+qs("#start").onclick=()=>show("info");
+
+function valid(){
+  const p=qs("#studentName").value.trim().split(/\s+/).filter(Boolean);
+  qs("#infoNext").disabled=!(qs("#className").value && p.length>=4);
+  qs("#nameMsg").textContent=qs("#studentName").value && p.length<4 ? "يرجى كتابة الاسم الرباعي." : "";
+}
+qs("#studentName").oninput=valid;
+qs("#className").onchange=valid;
+
+qs("#infoNext").onclick=async()=>{
+  S.name=qs("#studentName").value.trim().replace(/\s+/g," ");
+  S.cls=qs("#className").value;
+  try{
+    const r=await fetch(CONFIG.SUPABASE_URL+"/functions/v1/"+CONFIG.CHECK_FN,{
+      method:"POST",
+      headers:{"Content-Type":"application/json",apikey:CONFIG.SUPABASE_ANON_KEY},
+      body:JSON.stringify({student_name:S.name,class_name:S.cls})
+    });
+    if(!r.ok){alert("تعذر التحقق من المشاركة. حاول مرة أخرى.");return;}
+    const data=await r.json();
+    if(data.exists){alert("لقد شاركت في المسابقة مسبقًا، ولا يسمح بأكثر من محاولة.");return;}
+    show("quiz");
+    render();
+  }catch(e){
+    alert("تعذر الاتصال بالنظام. حاول مرة أخرى.");
+  }
+};
+
+function render(){
+  const q=Q[S.i], a=S.a[S.i];
+
+  qs("#counter").textContent=`السؤال ${S.i+1} / ${TOTAL}`;
+  qs("#source").textContent=q.section+" — "+q.source;
+  qs("#qText").textContent=q.text;
+
+  const imgs=qs("#qImgs");
+  imgs.innerHTML="";
+  imgs.className="qimgs"+((q.images||[]).length===2?" two":"");
+  (q.images||[]).forEach(src=>{
+    const im=document.createElement("img");
+    im.src=src;
+    im.alt="صورة السؤال";
+    imgs.appendChild(im);
+  });
+
+  const box=qs("#choices");
+  box.innerHTML="";
+  q.options.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="btn choice";
+    b.textContent=o;
+    if(q.optDir) b.dir=q.optDir;
+    if(q.options.some(x=>x.length>14)) b.style.fontSize="19px";
+    if(a!=null){
+      b.disabled=true;
+      if(i===q.correct) b.classList.add("correct");
+      else if(i===a) b.classList.add("wrong");
+    }
+    b.onclick=()=>{ if(S.a[S.i]==null){S.a[S.i]=i;render();} };
+    box.appendChild(b);
+  });
+
+  qs("#feedback").innerHTML = a==null ? "" :
+    a===q.correct
+      ? `<p style="color:#157347"><b>إجابة صحيحة</b><br>${esc(q.explain)}</p>`
+      : `<p style="color:#b42318"><b>إجابتك غير صحيحة. الإجابة الصحيحة هي: ${esc(q.options[q.correct])}</b><br>${esc(q.explain)}</p>`;
+
+  qs("#next").disabled=a==null;
+  qs("#prev").disabled=S.i===0;
+  qs("#next").textContent=S.i===TOTAL-1?"إنهاء":"التالي";
+}
+
+qs("#prev").onclick=()=>{ if(S.i>0){S.i--;render();} };
+
+qs("#next").onclick=async()=>{
+  if(S.i<TOTAL-1){S.i++;render();}
+  else if(await save()){finish();}
+};
+
+const scoreOf=()=>S.a.reduce((t,a,i)=>t+(a===Q[i].correct?1:0),0);
+
+async function save(){
+  if(S.saved) return true;
+
+  const p={student_name:S.name,class_name:S.cls,score:scoreOf(),total:TOTAL};
+  Q.forEach((q,i)=>{
+    p["q"+(i+1)+"_answer"]=q.options[S.a[i]];
+    p["q"+(i+1)+"_correct"]=S.a[i]===q.correct;
+  });
+
+  const r=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/"+CONFIG.RESULTS_TABLE,{
+    method:"POST",
+    headers:{apikey:CONFIG.SUPABASE_ANON_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+    body:JSON.stringify(p)
+  });
+
+  if(!r.ok){
+    let e={};
+    try{e=await r.json();}catch{}
+    alert(e.code==="23505"
+      ? "لقد شاركت في المسابقة مسبقًا، ولا يسمح بأكثر من محاولة."
+      : "حدث خطأ أثناء حفظ النتيجة. حاول مرة أخرى.");
+    return false;
+  }
+  S.saved=true;
+  return true;
+}
+
+function finish(){
+  const sc=scoreOf();
+  show("result");
+  qs("#score").textContent=sc+" / "+TOTAL;
+  qs("#summary").textContent=S.name+" – الصف "+S.cls;
+  qs("#resultMsg").textContent =
+    sc===TOTAL ? "ممتاز! حققت العلامة الكاملة" :
+    sc>=4 ? "رائع جدًا! نتيجة مميزة" :
+    sc>=2 ? "محاولة جيدة، أعد التحدي لتحقق نتيجة أفضل" :
+    "استمر في التدريب، وستحقق نتيجة أفضل.";
+}
+
+qs("#restart").onclick=()=>{
+  S=newState();
+  qs("#studentName").value="";
+  qs("#className").value="";
+  qs("#infoNext").disabled=true;
+  show("intro");
+};
+
+/* ================= إدارة النتائج ================= */
+
+let rows=[], filtered=[];
+
+if(new URLSearchParams(location.search).get("admin")==="results"){
+  qs("#student").classList.add("hidden");
+  qs("#admin").classList.remove("hidden");
+}
+
+qs("#adminLogin").onclick=async()=>{
+  qs("#adminErr").textContent="";
+  try{
+    const r=await fetch(CONFIG.SUPABASE_URL+"/functions/v1/"+CONFIG.ADMIN_FN,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        apikey:CONFIG.SUPABASE_ANON_KEY,
+        Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY
+      },
+      body:JSON.stringify({code:qs("#adminCode").value})
+    });
+    if(!r.ok) throw 0;
+    rows=(await r.json()).results||[];
+    qs("#login").classList.add("hidden");
+    qs("#panel").classList.remove("hidden");
+    apply();
+  }catch{
+    qs("#adminErr").textContent="رمز الإدارة غير صحيح أو تعذر تحميل النتائج.";
+  }
+};
+
+["filterClass","fromDate","toDate"].forEach(id=>qs("#"+id).onchange=apply);
+
+const mark=c=>c===true?"✓":c===false?"✗":"";
+
+function apply(){
+  const c=qs("#filterClass").value, f=qs("#fromDate").value, t=qs("#toDate").value;
+
+  filtered=rows.filter(r=>
+    (!c||r.class_name===c) &&
+    (!f||new Date(r.created_at)>=new Date(f+"T00:00:00")) &&
+    (!t||new Date(r.created_at)<=new Date(t+"T23:59:59"))
+  );
+
+  qs("#attempts").textContent=filtered.length;
+  qs("#avg").textContent=filtered.length
+    ?(filtered.reduce((a,r)=>a+Number(r.score||0),0)/filtered.length).toFixed(2):"0";
+  qs("#perfect").textContent=filtered.filter(r=>Number(r.score)===Number(r.total||TOTAL)).length;
+
+  qs("#tbody").innerHTML=filtered.map(r=>`
+    <tr>
+      <td>${esc(new Date(r.created_at).toLocaleString("ar-BH"))}</td>
+      <td>${esc(r.student_name||"—")}</td>
+      <td>${esc(r.class_name||"—")}</td>
+      <td dir="ltr">${esc(r.score)}/${esc(r.total||TOTAL)}</td>
+      ${[1,2,3,4,5,6].map(n=>`<td>${esc(r["q"+n+"_answer"]||"—")} ${mark(r["q"+n+"_correct"])}</td>`).join("")}
+    </tr>`).join("");
+}
+
+qs("#download").onclick=()=>{
+  const verdict=c=>c===true?"صحيحة":c===false?"خاطئة":"";
+  const d=filtered.map(r=>{
+    const o={
+      "التاريخ والوقت":new Date(r.created_at).toLocaleString("ar-BH"),
+      "اسم الطالب":r.student_name,
+      "الصف":r.class_name,
+      "الدرجة":r.score,
+      "من أصل":r.total||TOTAL
+    };
+    [1,2,3,4,5,6].forEach(n=>{
+      o["إجابة السؤال "+n]=r["q"+n+"_answer"];
+      o["صحة السؤال "+n]=verdict(r["q"+n+"_correct"]);
+    });
+    return o;
+  });
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d),"النتائج");
+  XLSX.writeFile(wb,"TIMSS_نتائج_مسابقة_أبطال_TIMSS_4_"+new Date().toISOString().slice(0,10)+".xlsx");
+};
+
+qs("#logout").onclick=()=>location.reload();
+</script>
+
+</body>
+</html>
